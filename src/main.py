@@ -1,32 +1,24 @@
-"""Интерфейс командной строки конвертера."""
+"""Запуск конвертера из командной строки."""
 
 import argparse
 import sys
 from pathlib import Path
 
-from .converter import convert
-from .parser import ConfigError
+from .translator import ConfigError, convert
 
 
-def build_parser():
-    """Создаёт интерфейс командной строки с обязательным входным файлом."""
-    parser = argparse.ArgumentParser(
-        description="Конвертер учебного языка в TOML (вариант 34)")
-    parser.add_argument("-i", "--input", type=Path, required=True,
-                        help="путь к входной конфигурации в UTF-8")
-    return parser
+def main():
+    """Читает входной файл и выводит результат или ошибку."""
+    parser = argparse.ArgumentParser(description="Конвертер в TOML")
+    parser.add_argument("-i", "--input", required=True, help="Входной файл")
+    args = parser.parse_args()
 
-
-def main(argv=None):
-    """Читает файл, печатает TOML или сообщение об ошибке в stderr."""
-    args = build_parser().parse_args(argv)
     try:
-        source = args.input.read_text(encoding="utf-8-sig")
-        result = convert(source)
-    except (OSError, UnicodeError, ConfigError) as exc:
-        print(f"Ошибка: {exc}", file=sys.stderr)
+        source = Path(args.input).read_text(encoding="utf-8-sig")
+        print(convert(source), end="")
+    except (OSError, UnicodeError, ConfigError) as error:
+        print(f"Ошибка: {error}", file=sys.stderr)
         return 1
-    print(result, end="")
     return 0
 
 

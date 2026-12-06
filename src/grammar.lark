@@ -2,8 +2,8 @@ start: declaration* value
 declaration: name "<-" value ";"
 ?value: HEX -> hex_number
       | array
-      | "![" expr "]" -> expression
-array: LIST "(" [value ("," value)* [","]] ")"
+      | "![" expr "]"
+array: LIST "(" [value ("," value)*] ")"
 ?expr: expr "+" atom -> add
      | expr "-" atom -> subtract
      | atom
