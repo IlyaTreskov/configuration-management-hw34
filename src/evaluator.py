@@ -30,6 +30,10 @@ class Evaluator(Transformer):
         """Возвращает последнее значение, не включая объявления."""
         return items[-1]
 
+    def name(self, token):
+        """Возвращает имя, включая совпадающее с названием функции."""
+        return str(token)
+
     def declaration(self, name, value):
         """Запоминает константу, запрещая повторное объявление."""
         name = str(name)
@@ -52,7 +56,7 @@ class Evaluator(Transformer):
         """Преобразует десятичный литерал внутри выражения."""
         return int(token, DECIMAL_BASE)
 
-    def array(self, *values):
+    def array(self, _keyword, *values):
         """Формирует массив, сохраняя вложенные значения."""
         return list(values)
 
@@ -68,7 +72,7 @@ class Evaluator(Transformer):
         """Вычитает правый операнд из левого."""
         return require_number(left) - require_number(right)
 
-    def modulo(self, left, right):
+    def modulo(self, _keyword, left, right):
         """Вычисляет остаток от деления, проверяя делитель."""
         left = require_number(left)
         right = require_number(right)
@@ -76,7 +80,7 @@ class Evaluator(Transformer):
             raise ConfigError("mod(): деление на ноль")
         return left % right
 
-    def length(self, value):
+    def length(self, _keyword, value):
         """Возвращает количество элементов массива."""
         if not isinstance(value, list):
             raise ConfigError("len() принимает массив")

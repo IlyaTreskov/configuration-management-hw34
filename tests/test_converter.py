@@ -1,5 +1,6 @@
 """Проверки всех конструкций языка варианта 34."""
 
+import os
 import subprocess
 import sys
 import tempfile
@@ -43,6 +44,11 @@ class ConverterTests(unittest.TestCase):
         """Константы могут ссылаться на ранее объявленные значения."""
         source = "base <- 0xA; next <- ![base + 1]; ![next]"
         self.assertEqual(result(source), 11)
+
+    def test_keyword_names(self):
+        """Все имена из строчных букв допустимы, даже имена функций."""
+        source = "list <- 0x1; mod <- 0x2; len <- 0x3; ![list + mod + len]"
+        self.assertEqual(result(source), 6)
 
     def test_array_constant(self):
         """Подстановка массива сохраняет вложенность."""
@@ -122,7 +128,8 @@ class CliTests(unittest.TestCase):
         """Запускает CLI в отдельном процессе."""
         return subprocess.run(
             [sys.executable, "-m", "src.main", *args], cwd=ROOT,
-            capture_output=True, encoding="utf-8", check=False)
+            capture_output=True, encoding="utf-8", check=False,
+            env={**os.environ, "PYTHONIOENCODING": "utf-8"})
 
     def test_cli_success(self):
         """Успешный запуск печатает только TOML."""

@@ -76,16 +76,17 @@ run.sh
 | `parser.parse(source)` | Разбор текста Lark, сообщение с номером строки и столбца при ошибке. |
 | `Evaluator.__init__()` | Создание таблицы констант. |
 | `Evaluator.start(*items)` | Возврат итогового значения. |
+| `Evaluator.name(token)` | Получение имени из токена. |
 | `Evaluator.declaration(name, value)` | Сохранение константы. |
 | `Evaluator.reference(name)` | Получение значения ранее объявленной константы. |
 | `Evaluator.hex_number(token)` | Перевод HEX в целое число. |
 | `Evaluator.decimal_number(token)` | Разбор десятичного числа в выражении. |
-| `Evaluator.array(*values)` | Формирование массива. |
+| `Evaluator.array(_keyword, *values)` | Формирование массива. |
 | `Evaluator.expression(value)` | Возврат результата выражения. |
 | `Evaluator.add(left, right)` | Сложение. |
 | `Evaluator.subtract(left, right)` | Вычитание. |
-| `Evaluator.modulo(left, right)` | Остаток от деления с проверкой делителя. |
-| `Evaluator.length(value)` | Число элементов массива. |
+| `Evaluator.modulo(_keyword, left, right)` | Остаток от деления с проверкой делителя. |
+| `Evaluator.length(_keyword, value)` | Число элементов массива. |
 | `evaluator.require_number(value)` | Проверка числового типа операнда. |
 | `evaluator.evaluate(source)` | Запуск разбора и вычисления. |
 | `converter.format_value(value)` | Рекурсивное преобразование в TOML. |
