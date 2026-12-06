@@ -1,0 +1,23 @@
+start: declaration* value
+declaration: NAME "<-" value ";"
+?value: HEX -> hex_number
+      | array
+      | "![" expr "]" -> expression
+array: "list" "(" [value ("," value)* [","]] ")"
+?expr: expr "+" atom -> add
+     | expr "-" atom -> subtract
+     | atom
+?atom: HEX -> hex_number
+     | DECIMAL -> decimal_number
+     | NAME -> reference
+     | array
+     | "(" expr ")"
+     | "mod" "(" expr "," expr ")" -> modulo
+     | "len" "(" expr ")" -> length
+HEX: /0[xX][0-9a-fA-F]+/
+DECIMAL: /[0-9]+/
+NAME: /[a-z]+/
+COMMENT: /\{#[\s\S]*?#\}/
+%import common.WS
+%ignore WS
+%ignore COMMENT
